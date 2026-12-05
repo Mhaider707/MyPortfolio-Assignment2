@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.history/
+client-backup/
+.env
+.env.*
+!.env.example
