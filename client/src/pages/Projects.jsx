@@ -1,3 +1,5 @@
+import RecordManager from '../RecordManager';
+
 const projects = [
   {
     title: 'AI-Enabled Smart Vending Kitchen',
@@ -22,7 +24,16 @@ const projects = [
   },
 ];
 
-export default function Projects() {
+const projectFields = [
+  { name: 'title', label: 'Title', required: true },
+  { name: 'firstname', label: 'First Name', required: true },
+  { name: 'lastname', label: 'Last Name', required: true },
+  { name: 'email', label: 'Email', type: 'email', required: true },
+  { name: 'completion', label: 'Completion Date', type: 'date', required: true },
+  { name: 'description', label: 'Description', type: 'textarea', required: true },
+];
+
+export default function Projects({ session }) {
   return (
     <section>
       <h1>Projects</h1>
@@ -40,6 +51,14 @@ export default function Projects() {
           <p><strong>Outcome:</strong> {project.outcome}</p>
         </article>
       ))}
+
+      <RecordManager
+        heading="Saved Projects"
+        itemName="Project"
+        endpoint="/api/projects"
+        fields={projectFields}
+        session={session}
+      />
     </section>
   );
 }

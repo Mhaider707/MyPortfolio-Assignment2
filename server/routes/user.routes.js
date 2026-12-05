@@ -16,14 +16,19 @@ router.param("userId", userCtrl.userByID);
 
 router
   .route("/api/users")
-  .get(userCtrl.list)
+  .get(authCtrl.requireSignin, userCtrl.list)
   .post(userCtrl.create)
-  .delete(requireBulkDeleteEnabled, authCtrl.requireSignin, userCtrl.removeAll);
+  .delete(
+    authCtrl.requireSignin,
+    authCtrl.requireAdmin,
+    requireBulkDeleteEnabled,
+    userCtrl.removeAll
+  );
 
 router
   .route("/api/users/:userId")
   .get(authCtrl.requireSignin, userCtrl.read)
-  .put(authCtrl.requireSignin, authCtrl.hasAuthorization, userCtrl.update)
-  .delete(authCtrl.requireSignin, authCtrl.hasAuthorization, userCtrl.remove);
+  .put(authCtrl.requireSignin, authCtrl.requireAdmin, userCtrl.update)
+  .delete(authCtrl.requireSignin, authCtrl.requireAdmin, userCtrl.remove);
 
 export default router;

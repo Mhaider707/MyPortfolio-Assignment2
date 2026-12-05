@@ -1,16 +1,15 @@
-import { useNavigate } from 'react-router-dom';
+import RecordManager from '../RecordManager';
 
-export default function Contact() {
-  const navigate = useNavigate();
+const contactFields = [
+  { name: 'firstname', label: 'First Name', required: true },
+  { name: 'lastname', label: 'Last Name', required: true },
+  { name: 'contactNumber', label: 'Contact Number', type: 'tel', required: true },
+  { name: 'email', label: 'Email Address', type: 'email', required: true },
+  { name: 'message', label: 'Message', type: 'textarea', required: true },
+];
+
+export default function Contact({ session }) {
   const contactEmail = 'haider@example.com';
-
-  function handleSubmit(event) {
-    event.preventDefault();
-
-    // Capture the five form fields before returning to Home.
-    const contactMessage = Object.fromEntries(new FormData(event.currentTarget));
-    navigate('/', { state: { contactMessage } });
-  }
 
   return (
     <section>
@@ -23,34 +22,13 @@ export default function Contact() {
         </p>
       </section>
 
-      <form className="contact-form" onSubmit={handleSubmit}>
-        <p>
-          <label htmlFor="firstName">First Name</label><br />
-          <input id="firstName" name="firstName" type="text" required />
-        </p>
-
-        <p>
-          <label htmlFor="lastName">Last Name</label><br />
-          <input id="lastName" name="lastName" type="text" required />
-        </p>
-
-        <p>
-          <label htmlFor="contactNumber">Contact Number</label><br />
-          <input id="contactNumber" name="contactNumber" type="tel" required />
-        </p>
-
-        <p>
-          <label htmlFor="email">Email Address</label><br />
-          <input id="email" name="email" type="email" required />
-        </p>
-
-        <p>
-          <label htmlFor="message">Message</label><br />
-          <textarea id="message" name="message" rows="5" required />
-        </p>
-
-        <button type="submit">Submit</button>
-      </form>
+      <RecordManager
+        heading="Saved Contacts"
+        itemName="Contact"
+        endpoint="/api/contacts"
+        fields={contactFields}
+        session={session}
+      />
     </section>
   );
 }

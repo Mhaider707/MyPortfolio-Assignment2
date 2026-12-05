@@ -8,6 +8,11 @@ function handleError(res, error) {
   return res.status(500).json({ message: 'The contact operation failed.' })
 }
 
+function getContactFields(body) {
+  const { firstname, lastname, contactNumber, email, message } = body
+  return { firstname, lastname, contactNumber, email, message }
+}
+
 async function list(req, res) {
   try {
     const contacts = await Contact.find()
@@ -20,6 +25,7 @@ async function list(req, res) {
 async function read(req, res) {
   try {
     const contact = await Contact.findById(req.params.id)
+
     if (!contact) {
       return res.status(404).json({ message: 'Contact not found.' })
     }
@@ -32,8 +38,7 @@ async function read(req, res) {
 
 async function create(req, res) {
   try {
-    const { firstname, lastname, email } = req.body
-    const contact = await Contact.create({ firstname, lastname, email })
+    const contact = await Contact.create(getContactFields(req.body))
     return res.status(201).json(contact)
   } catch (error) {
     return handleError(res, error)
@@ -42,10 +47,9 @@ async function create(req, res) {
 
 async function update(req, res) {
   try {
-    const { firstname, lastname, email } = req.body
     const contact = await Contact.findByIdAndUpdate(
       req.params.id,
-      { firstname, lastname, email },
+      getContactFields(req.body),
       { new: true, runValidators: true }
     )
 
@@ -62,6 +66,7 @@ async function update(req, res) {
 async function remove(req, res) {
   try {
     const contact = await Contact.findByIdAndDelete(req.params.id)
+
     if (!contact) {
       return res.status(404).json({ message: 'Contact not found.' })
     }
