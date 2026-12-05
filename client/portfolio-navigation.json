@@ -1,0 +1,71 @@
+{
+    "title": "Portfolio Navigation",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 981,
+            "height": 729,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "http://localhost:5173/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "http://localhost:5173/",
+                    "title": "portfolio"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Learn more about me"
+                ],
+                [
+                    "main a"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/main/section/a"
+                ],
+                [
+                    "pierce/main a"
+                ],
+                [
+                    "text/Learn more about"
+                ]
+            ],
+            "offsetY": 14.787490844726562,
+            "offsetX": 124.13749694824219
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Projects"
+                ],
+                [
+                    "li:nth-of-type(3) > a"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/nav/ul/li[3]/a"
+                ],
+                [
+                    "pierce/li:nth-of-type(3) > a"
+                ],
+                [
+                    "text/Projects"
+                ]
+            ],
+            "offsetY": 17.19999885559082,
+            "offsetX": 48.8125
+        }
+    ]
+}
